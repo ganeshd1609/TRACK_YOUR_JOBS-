@@ -1,0 +1,450 @@
+{
+  "info": {
+    "_postman_id": "8ca77a22-4c0e-4cfa-91e9-3c970a7065da",
+    "name": "Track My Career - Jobs API",
+    "description": "Company and Job CRUD and list operations for the local Track My Career API. Company and Job IDs are integers. Create a company before creating jobs. The API does not require authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081/api/v1"
+    },
+    {
+      "key": "companyId",
+      "value": "",
+      "description": "Integer ID returned by Create company; saved automatically on success."
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "description": "Integer ID returned by Create job; saved automatically on success."
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Companies (required for jobs)",
+      "item": [
+        {
+          "name": "Create company",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"Example Company\",\n  \"about\": \"Example company profile.\",\n  \"websiteUrl\": \"https://example.com\",\n  \"careersUrl\": \"https://example.com/careers\",\n  \"location\": \"Bengaluru\",\n  \"industry\": \"Technology\"\n}"
+            },
+            "url": "{{baseUrl}}/companies",
+            "description": "Creates a company and saves its integer id to the companyId collection variable."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Create company returns 201 Created', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "  const company = pm.response.json();",
+                  "  if (Number.isInteger(company.id)) pm.collectionVariables.set('companyId', String(company.id));",
+                  "  else pm.test('Company response contains an integer id', () => pm.expect(company.id).to.be.a('number'));",
+                  "} else {",
+                  "  console.error('Expected a CompanyResponse with integer id. Status:', pm.response.code, 'Body:', pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "List companies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/companies",
+            "description": "Lists companies. Create company stores its integer id in companyId."
+          },
+          "response": []
+        },
+        {
+          "name": "Get company by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/companies/{{companyId}}",
+            "description": "Returns one company by its integer id, or 404 when it does not exist."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get company returns 200 OK', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.test('Company id is an integer', () => pm.expect(pm.response.json().id).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update company (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"Example Company\",\n  \"about\": \"Updated company profile.\",\n  \"websiteUrl\": \"https://example.com\",\n  \"careersUrl\": \"https://example.com/careers\",\n  \"location\": \"Bengaluru\",\n  \"industry\": \"Technology\"\n}"
+            },
+            "url": "{{baseUrl}}/companies/{{companyId}}",
+            "description": "Replaces editable company fields and returns the updated company with its integer id."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Update company returns 200 OK', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.test('Updated company id is an integer', () => pm.expect(pm.response.json().id).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Jobs (run after creating a company)",
+      "item": [
+        {
+          "name": "Create job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobTitle\": \"Backend Engineer\",\n  \"jobDescription\": \"Build and maintain backend services.\",\n  \"appliedStatus\": \"PLANNED\",\n  \"appliedDate\": null,\n  \"deadline\": \"2026-12-31\",\n  \"jobUrl\": \"https://example.com/jobs/backend-engineer\",\n  \"applicationUrl\": \"https://example.com/apply/backend-engineer\",\n  \"companyId\": {{companyId}},\n  \"location\": \"Bengaluru\",\n  \"workMode\": \"HYBRID\",\n  \"jobType\": \"FULL_TIME\",\n  \"requiredSkills\": \"Java, Spring Boot, MySQL\",\n  \"eligibilityCriteria\": null,\n  \"salaryMin\": 1200000,\n  \"salaryMax\": 1800000,\n  \"source\": \"Company website\",\n  \"priority\": \"MEDIUM\"\n}"
+            },
+            "url": "{{baseUrl}}/jobs",
+            "description": "Expected response: 201 Created with a JSON JobResponse object containing an integer id and job fields. The companyId variable must reference an existing company. On success, the response script saves the integer id to jobId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const companyId = pm.variables.get('companyId');",
+                  "if (!companyId || !/^[1-9]\\d*$/.test(String(companyId))) {",
+                  "  console.error('Set companyId to an existing positive integer before sending this request.');",
+                  "  pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Create job returns 201 Created', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "  const job = pm.response.json();",
+                  "  if (job && typeof job === 'object' && job.id) {",
+                  "    pm.test('Create response contains a job id', () => pm.expect(job).to.have.property('id'));",
+                  "    pm.collectionVariables.set('jobId', job.id);",
+                  "  } else {",
+                  "    pm.test('Create response is a JobResponse object', () => pm.expect(job).to.be.an('object').and.to.have.property('id'));",
+                  "    console.error('Expected a JobResponse JSON object with id. Status:', pm.response.code, 'URL:', pm.request.url.toString(), 'Body:', pm.response.text(), 'Restart the backend if it is stale.');",
+                  "  }",
+                  "} else {",
+                  "  console.error('Create job did not return 201. Status:', pm.response.code, 'URL:', pm.request.url.toString(), 'Body:', pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "201 Created - JobResponse",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"jobTitle\": \"Backend Engineer\",\n  \"companyId\": {{companyId}}\n}"
+                },
+                "url": "{{baseUrl}}/jobs"
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "http://localhost:8081/api/v1/jobs/1"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"jobTitle\": \"Backend Engineer\",\n  \"jobDescription\": \"Build and maintain backend services.\",\n  \"appliedStatus\": \"PLANNED\",\n  \"appliedDate\": null,\n  \"deadline\": \"2026-12-31\",\n  \"jobUrl\": \"https://example.com/jobs/backend-engineer\",\n  \"applicationUrl\": \"https://example.com/apply/backend-engineer\",\n  \"companyId\": 1,\n  \"companyName\": \"Example Company\",\n  \"location\": \"Bengaluru\",\n  \"workMode\": \"HYBRID\",\n  \"jobType\": \"FULL_TIME\",\n  \"requiredSkills\": \"Java, Spring Boot, MySQL\",\n  \"eligibilityCriteria\": null,\n  \"salaryMin\": 1200000,\n  \"salaryMax\": 1800000,\n  \"source\": \"Company website\",\n  \"priority\": \"MEDIUM\",\n  \"createdAt\": \"2026-11-30T00:00:00Z\",\n  \"updatedAt\": \"2026-11-30T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List jobs (pagination and optional filters)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/jobs?page=0&size=10&sortBy=createdAt&sortDirection=desc",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Zero-based page index."
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Maximum 50 per page."
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "description": "Supported: createdAt, appliedDate, deadline, jobTitle, appliedStatus."
+                },
+                {
+                  "key": "sortDirection",
+                  "value": "desc",
+                  "description": "asc or desc."
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Case-insensitive search in job title and company name."
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": "ApplicationStatus enum value."
+                },
+                {
+                  "key": "companyId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "deadlineFrom",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Inclusive ISO date, YYYY-MM-DD."
+                },
+                {
+                  "key": "deadlineTo",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Inclusive ISO date, YYYY-MM-DD."
+                }
+              ]
+            },
+            "description": "Returns paged job results. Enable and fill optional query parameters as needed."
+          },
+          "response": []
+        },
+        {
+          "name": "Search jobs by title or company",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/jobs?search=Backend&page=0&size=10&sortBy=createdAt&sortDirection=desc",
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Backend",
+                  "description": "Case-insensitive partial match against job title or company name."
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Zero-based page index."
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Maximum 50 per page."
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "description": "Supported: createdAt, appliedDate, deadline, jobTitle, appliedStatus."
+                },
+                {
+                  "key": "sortDirection",
+                  "value": "desc",
+                  "description": "asc or desc."
+                }
+              ]
+            },
+            "description": "Search is provided by the list endpoint: GET /api/v1/jobs?search=... Results include paged metadata and match either the job title or company name. Change Backend to any search term."
+          },
+          "response": []
+        },
+        {
+          "name": "Get job by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/jobs/{{jobId}}",
+            "description": "Returns one job, or 404 when the id does not exist."
+          },
+          "response": []
+        },
+        {
+          "name": "Update job (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobTitle\": \"Senior Backend Engineer\",\n  \"jobDescription\": \"Updated job description.\",\n  \"appliedDate\": null,\n  \"deadline\": \"2027-01-15\",\n  \"jobUrl\": \"https://example.com/jobs/backend-engineer\",\n  \"applicationUrl\": \"https://example.com/apply/backend-engineer\",\n  \"companyId\": {{companyId}},\n  \"location\": \"Bengaluru\",\n  \"workMode\": \"HYBRID\",\n  \"jobType\": \"FULL_TIME\",\n  \"requiredSkills\": \"Java, Spring Boot, MySQL\",\n  \"eligibilityCriteria\": null,\n  \"salaryMin\": 1400000,\n  \"salaryMax\": 2000000,\n  \"source\": \"Company website\",\n  \"priority\": \"HIGH\"\n}"
+            },
+            "url": "{{baseUrl}}/jobs/{{jobId}}",
+            "description": "Full update of editable fields. Application status can only be changed through the dedicated status endpoint."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const companyId = pm.variables.get('companyId');",
+                  "if (!companyId || !/^[1-9]\\d*$/.test(String(companyId))) {",
+                  "  console.error('Set companyId to an existing positive integer before sending this request.');",
+                  "  pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 400 || pm.response.code === 404) {",
+                  "  const error = pm.response.json();",
+                  "  console.error('Update job failed:', error.detail || error.title, error.errors || {});",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Change application status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPLIED\"\n}"
+            },
+            "url": "{{baseUrl}}/jobs/{{jobId}}/status",
+            "description": "Valid statuses: PLANNED, SAVED, APPLIED, ASSESSMENT, INTERVIEW, OFFER, ACCEPTED, REJECTED, WITHDRAWN, ON_HOLD. Status changes are recorded in the application timeline."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete job",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/jobs/{{jobId}}",
+            "description": "Permanently deletes the job and its related notes, interviews, activities, and cover letters. Returns 204 No Content."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) pm.collectionVariables.unset('jobId');"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Company cleanup (after deleting related jobs)",
+      "description": "Delete returns 409 while jobs reference the company. Delete all related jobs first, then run this request.",
+      "item": [
+        {
+          "name": "Delete company",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/companies/{{companyId}}",
+            "description": "Permanently deletes a company when no jobs reference it. Returns 204, or 409 while related jobs exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Delete company returns 204 or conflict while jobs remain', () => pm.expect([204, 409]).to.include(pm.response.code));",
+                  "if (pm.response.code === 204) pm.collectionVariables.unset('companyId');"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}
