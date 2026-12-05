@@ -29,7 +29,7 @@ import lombok.Setter;
 })
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class InterviewRound extends AuditedEntity {
 
     @Id
@@ -41,6 +41,10 @@ public class InterviewRound extends AuditedEntity {
 
     public UUID getId() {
         return id;
+    }
+
+    public void attachTo(Job job) {
+        this.job = job;
     }
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

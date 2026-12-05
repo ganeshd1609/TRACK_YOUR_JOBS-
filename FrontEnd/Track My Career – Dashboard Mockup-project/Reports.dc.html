@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="min-height:900px; background:#F4F3F8; color:#1E1B2E; font-size:14px; line-height:1.5">
+  <nav style="box-sizing:border-box; height:72px; padding:0 32px; background:#FFFFFF; border-bottom:1px solid #ECEAF3; display:flex; align-items:center; gap:36px">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px"><div style="width:32px; height:32px; border-radius:10px; background:#8B6CF2; color:#FFFFFF; display:flex; align-items:center; justify-content:center">T</div>Track My Career</div>
+    <div style="display:flex; gap:26px; height:72px; align-items:center; font-size:14px; font-weight:500">
+      <a href="#" style="color:#8C8AA0">Dashboard</a>
+      <a href="#" style="color:#8C8AA0">All Jobs</a>
+      <a href="#" style="color:#8C8AA0">Companies</a>
+      <a href="#" style="color:#8C8AA0">Interviews</a>
+      <a href="#" style="color:#1E1B2E; font-weight:600; height:72px; line-height:72px; box-shadow:inset 0 -2px 0 #8B6CF2">Reports</a>
+    </div>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:14px">
+      <div style="display:flex; align-items:center; gap:8px; font-weight:600"><span style="width:32px; height:32px; border-radius:50%; background:#EAE4FD; color:#6D4AE0; display:flex; align-items:center; justify-content:center">G</span>Ganesh</div>
+    </div>
+  </nav>
+
+  <main style="box-sizing:border-box; max-width:1280px; margin:0 auto; padding:32px; display:flex; flex-direction:column; gap:20px">
+    <header style="display:flex; justify-content:space-between; align-items:flex-end">
+      <div>
+        <h1 style="margin:0; font-size:32px; font-weight:700; letter-spacing:-0.02em">Reports</h1>
+        <div style="color:#8C8AA0; margin-top:4px">How your applications are moving</div>
+      </div>
+      <div style="display:flex; gap:4px; background:#FFFFFF; padding:4px; border-radius:12px; border:1px solid #E4E1EE">
+        <span style="padding:7px 14px; border-radius:9px; color:#5E5B73; font-size:13px">30 days</span>
+        <span style="padding:7px 14px; border-radius:9px; background:#8B6CF2; color:#FFFFFF; font-weight:600; font-size:13px">90 days</span>
+        <span style="padding:7px 14px; border-radius:9px; color:#5E5B73; font-size:13px">All time</span>
+      </div>
+    </header>
+
+    <section style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px">
+      <div style="background:#FFFFFF; border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)"><div style="color:#8C8AA0; font-size:13px">Applications</div><div style="font-size:30px; font-weight:700; margin-top:6px">24</div><div style="color:#1F7A4D; font-size:12px; font-weight:600; margin-top:4px">+5 this week</div></div>
+      <div style="background:#FFFFFF; border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)"><div style="color:#8C8AA0; font-size:13px">Response rate</div><div style="font-size:30px; font-weight:700; margin-top:6px">38%</div><div style="color:#8C8AA0; font-size:12px; margin-top:4px">9 of 24 replied</div></div>
+      <div style="background:#FFFFFF; border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)"><div style="color:#8C8AA0; font-size:13px">Interviews</div><div style="font-size:30px; font-weight:700; margin-top:6px">6</div><div style="color:#1F7A4D; font-size:12px; font-weight:600; margin-top:4px">+2 this week</div></div>
+      <div style="background:#8B6CF2; border-radius:16px; padding:20px 22px; color:#FFFFFF"><div style="font-size:13px; opacity:0.9">Avg days to reply</div><div style="font-size:30px; font-weight:700; margin-top:6px">9</div><div style="font-size:12px; opacity:0.9; margin-top:4px">Across 9 replies</div></div>
+    </section>
+
+    <section style="display:grid; grid-template-columns:1.6fr 1fr; gap:16px; align-items:start">
+      <div style="background:#FFFFFF; border-radius:16px; padding:22px 24px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)">
+        <h2 style="margin:0 0 4px; font-size:16px; font-weight:600">Applications per week</h2>
+        <div style="color:#8C8AA0; font-size:12px; margin-bottom:12px">Last 6 weeks</div>
+        <svg width="100%" viewBox="0 0 560 220" role="img" aria-label="Bar chart of applications per week">
+          <line x1="0" y1="200" x2="560" y2="200" stroke="#ECEAF3"></line>
+          <rect x="30" y="120" width="56" height="80" rx="10" fill="#DCD0FA"></rect>
+          <rect x="130" y="100" width="56" height="100" rx="10" fill="#DCD0FA"></rect>
+          <rect x="230" y="130" width="56" height="70" rx="10" fill="#DCD0FA"></rect>
+          <rect x="330" y="80" width="56" height="120" rx="10" fill="#B9A3F6"></rect>
+          <rect x="430" y="60" width="56" height="140" rx="10" fill="#8B6CF2"></rect>
+          <rect x="520" y="90" width="0" height="0" rx="10" fill="#8B6CF2"></rect>
+          <text x="58" y="216" text-anchor="middle" font-size="12" fill="#8C8AA0">W1</text>
+          <text x="158" y="216" text-anchor="middle" font-size="12" fill="#8C8AA0">W2</text>
+          <text x="258" y="216" text-anchor="middle" font-size="12" fill="#8C8AA0">W3</text>
+          <text x="358" y="216" text-anchor="middle" font-size="12" fill="#8C8AA0">W4</text>
+          <text x="458" y="216" text-anchor="middle" font-size="12" fill="#8C8AA0">W5</text>
+        </svg>
+      </div>
+
+      <div style="background:#FFFFFF; border-radius:16px; padding:22px 24px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)">
+        <h2 style="margin:0 0 14px; font-size:16px; font-weight:600">By status</h2>
+        <div style="display:flex; align-items:center; gap:18px">
+          <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#8B6CF2" stroke-width="16" stroke-dasharray="90 290" transform="rotate(-90 60 60)"></circle>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#F29BE4" stroke-width="16" stroke-dasharray="40 290" stroke-dashoffset="-90" transform="rotate(-90 60 60)"></circle>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#DCD0FA" stroke-width="16" stroke-dasharray="60 290" stroke-dashoffset="-130" transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div style="flex:1; font-size:13px">
+            <div style="display:flex; justify-content:space-between; padding:6px 0"><span><span style="color:#8B6CF2">●</span> Applied</span><b>24</b></div>
+            <div style="display:flex; justify-content:space-between; padding:6px 0"><span><span style="color:#F29BE4">●</span> Interview</span><b>6</b></div>
+            <div style="display:flex; justify-content:space-between; padding:6px 0"><span><span style="color:#B9A3F6">●</span> Rejected</span><b>8</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#FFFFFF; border-radius:16px; padding:22px 24px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)">
+      <h2 style="margin:0 0 12px; font-size:16px; font-weight:600">Top companies</h2>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; padding:10px 0; border-bottom:1px solid #ECEAF3; color:#8C8AA0; font-size:12px; font-weight:600; letter-spacing:0.04em">
+        <span>COMPANY</span><span>APPLIED</span><span>INTERVIEWS</span><span>OFFERS</span>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; padding:14px 0; border-bottom:1px solid #ECEAF3"><span style="font-weight:600">Acme Systems</span><span>6</span><span>2</span><span>0</span></div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; padding:14px 0; border-bottom:1px solid #ECEAF3"><span style="font-weight:600">Northwind Labs</span><span>3</span><span>1</span><span>0</span></div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; padding:14px 0; border-bottom:1px solid #ECEAF3"><span style="font-weight:600">Globex</span><span>2</span><span>0</span><span>0</span></div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; padding:14px 0"><span style="font-weight:600">Initech</span><span>1</span><span>0</span><span>1</span></div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8B6CF2"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#8B6CF2' };
+}
+}
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@ import com.Interview_Management.Backend.job.ApplicationStatus;
 import com.Interview_Management.Backend.job.JobPriority;
 import com.Interview_Management.Backend.job.JobType;
 import com.Interview_Management.Backend.job.WorkMode;
+import com.Interview_Management.Backend.interview.dto.InterviewRoundRequest;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -11,6 +13,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import org.hibernate.validator.constraints.URL;
 
 public record JobCreateRequest(
@@ -30,7 +33,8 @@ public record JobCreateRequest(
         BigDecimal salaryMin,
         BigDecimal salaryMax,
         @Size(max = 100) String source,
-        JobPriority priority) {
+        JobPriority priority,
+        List<@Valid InterviewRoundRequest> interviewRounds) {
 
     @AssertTrue(message = "appliedDate must be null for PLANNED or SAVED jobs")
     public boolean isAppliedDateValidForInitialStatus() {

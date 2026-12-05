@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track My Career – Add Job</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="min-height:1000px; color:#16131F; font-size:14px; line-height:1.5; background:radial-gradient(900px 500px at 100% -10%, #EDE5FB 0%, rgba(237,229,251,0) 60%), radial-gradient(700px 420px at -10% 110%, #F3E8FA 0%, rgba(243,232,250,0) 60%), #F7F5F1">
+
+  <nav style="box-sizing:border-box; height:68px; padding:0 32px; background:rgba(255,255,255,0.7); border-bottom:1px solid #F0ECE6; display:flex; align-items:center; gap:28px">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px">
+      <div style="width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#A78BFA,#6D28D9); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700">T</div>
+      Track My Career
+    </div>
+    <div style="display:flex; align-items:center; gap:2px">
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">Dashboard</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; background:#F4F1FA; color:#16131F; font-weight:600">All Jobs</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">Companies</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">Interviews</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">Notes</a>
+    </div>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:10px">
+      <div style="display:flex; align-items:center; gap:8px; width:240px; box-sizing:border-box; padding:9px 12px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; color:#8A8497; font-size:13px">
+        <span>⌕</span><span style="flex:1">Search jobs, companies…</span><span style="font-size:11px; border:1px solid #E0DAD0; border-radius:6px; padding:1px 6px">⌘K</span>
+      </div>
+      <div role="group" aria-label="Theme" style="display:flex; gap:2px; padding:3px; border-radius:12px; background:#F1F1F3; border:1px solid #E0DAD0; height:40px; box-sizing:border-box; align-items:center"><span style="padding:6px 10px; border-radius:9px; background:#FFFFFF; color:#16131F; font-size:12px; font-weight:600; box-shadow:0 1px 2px rgba(22,19,31,0.08)">☀ Light</span><span style="padding:6px 10px; border-radius:9px; font-size:12px; font-weight:500; color:#7A7487">☾ Dark</span></div>
+      <button aria-label="Settings" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0DAD0; background:#FFFFFF; cursor:pointer; font-size:16px">⚙</button>
+    </div>
+  </nav>
+
+  <main style="box-sizing:border-box; width:100%; max-width:1280px; margin:0 auto; padding:36px 32px; display:flex; flex-direction:column; gap:22px">
+    <header>
+      <div style="color:#7A7487; font-size:13px">All Jobs / <span style="color:#16131F; font-weight:600">New job</span></div>
+      <h1 style="margin:6px 0 0; font-family:'Space Grotesk',Inter,sans-serif; font-size:40px; font-weight:600; letter-spacing:-0.02em">Add a job</h1>
+      <p style="margin:6px 0 0; color:#7A7487">Save an opportunity before you apply, and keep its description and link in one place.</p>
+    </header>
+
+    <section style="display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:start">
+      <div style="display:flex; flex-direction:column; gap:14px">
+
+        <div style="background:#FFFFFF; border-radius:20px; padding:24px 26px; box-shadow:0 1px 2px rgba(22,19,31,0.05), 0 8px 24px -16px rgba(22,19,31,0.15)">
+          <div style="font-weight:600; font-size:15px; margin-bottom:16px">Basics</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Job title <span style="color:#B4382F">*</span></label>
+              <div style="padding:11px 14px; border:1px solid #6D28D9; box-shadow:0 0 0 3px #EDE9FE; border-radius:12px; background:#FFFFFF">Backend Developer (Java)</div>
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Company <span style="color:#B4382F">*</span></label>
+              <div style="padding:11px 14px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; display:flex; justify-content:space-between; color:#16131F">Acme Systems <span style="color:#7A7487">▾</span></div>
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Location</label>
+              <div style="padding:11px 14px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; color:#7A7487">Pune, Maharashtra</div>
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Work mode</label>
+              <div style="display:flex; gap:6px; background:#F7F5F1; padding:4px; border-radius:12px">
+                <span style="flex:1; text-align:center; padding:7px 0; border-radius:9px; color:#4A4558; font-size:13px">Onsite</span>
+                <span style="flex:1; text-align:center; padding:7px 0; border-radius:9px; background:#FFFFFF; box-shadow:0 1px 2px rgba(22,19,31,0.08); font-weight:600; font-size:13px">Hybrid</span>
+                <span style="flex:1; text-align:center; padding:7px 0; border-radius:9px; color:#4A4558; font-size:13px">Remote</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#FFFFFF; border-radius:20px; padding:24px 26px; box-shadow:0 1px 2px rgba(22,19,31,0.05), 0 8px 24px -16px rgba(22,19,31,0.15)">
+          <div style="font-weight:600; font-size:15px; margin-bottom:16px">Dates and links</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Deadline</label>
+              <div style="padding:11px 14px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; color:#16131F">Dec 3, 2026</div>
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Applied date</label>
+              <div style="padding:11px 14px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; color:#7A7487">Not applied yet</div>
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Job listing URL</label>
+              <div style="display:flex; gap:8px">
+                <div style="flex:1; min-width:0; padding:11px 14px; border:1px solid #6D28D9; box-shadow:0 0 0 3px #EDE9FE; border-radius:12px; background:#FFFFFF; color:#16131F; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">https://www.linkedin.com/jobs/view/backend-developer-acme</div>
+                <button aria-label="Autofill with AI" style="height:42px; box-sizing:border-box; font:inherit; font-weight:600; font-size:13px; white-space:nowrap; color:#6D28D9; background:#F5F0FF; border:1px solid #DCCFFA; border-radius:12px; padding:0 16px; display:flex; align-items:center; gap:6px; cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>Autofill</button>
+              </div>
+              <div style="margin-top:6px; font-size:12px; color:#7A7487">AI reads the link and fills title, company, location, deadline and skills.</div>
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Source</label>
+              <div style="padding:11px 14px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; display:flex; justify-content:space-between">LinkedIn <span style="color:#7A7487">▾</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#FFFFFF; border-radius:20px; padding:24px 26px; box-shadow:0 1px 2px rgba(22,19,31,0.05), 0 8px 24px -16px rgba(22,19,31,0.15)">
+          <div style="font-weight:600; font-size:15px; margin-bottom:16px">Description and skills</div>
+          <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin-bottom:6px">Job description <span style="color:#B4382F">*</span></label>
+          <div style="min-height:96px; padding:12px 14px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; color:#4A4558; font-size:14px">Build and maintain REST APIs with Spring Boot, work with MySQL, and collaborate with the frontend team on microservices…</div>
+          <label style="display:block; font-size:13px; font-weight:500; color:#4A4558; margin:16px 0 8px">Required skills</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <span style="background:#F1ECFB; color:#5B21B6; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px">Java ×</span>
+            <span style="background:#F1ECFB; color:#5B21B6; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px">Spring Boot ×</span>
+            <span style="background:#F1ECFB; color:#5B21B6; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px">MySQL ×</span>
+            <span style="border:1px dashed #C9C2D6; color:#7A7487; font-size:12px; padding:5px 12px; border-radius:999px">+ Add skill</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px; position:sticky; top:24px">
+        <div style="background:#FFFFFF; border-radius:20px; padding:22px 24px; box-shadow:0 1px 2px rgba(22,19,31,0.05), 0 8px 24px -16px rgba(22,19,31,0.15)">
+          <div style="font-weight:600; font-size:15px; margin-bottom:14px">Status</div>
+          <div style="display:flex; flex-direction:column; gap:8px">
+            <div style="display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:linear-gradient(135deg,#F5F0FF,#FBF9FF); border:1px solid #7C3AED"><span style="width:10px; height:10px; border-radius:50%; background:#7C3AED"></span><span style="font-weight:600">Saved</span><span style="margin-left:auto; color:#7A7487; font-size:12px">Not applied yet</span></div>
+            <div style="display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; border:1px solid #E0DAD0"><span style="width:10px; height:10px; border-radius:50%; background:#A8957A"></span><span>Wishlist</span></div>
+            <div style="display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; border:1px solid #E0DAD0"><span style="width:10px; height:10px; border-radius:50%; background:#C026D3"></span><span>Applied</span></div>
+          </div>
+        </div>
+
+        <div style="background:#FFFFFF; border-radius:20px; padding:22px 24px; box-shadow:0 1px 2px rgba(22,19,31,0.05), 0 8px 24px -16px rgba(22,19,31,0.15)">
+          <div style="font-weight:600; font-size:15px; margin-bottom:14px">Priority</div>
+          <div style="display:flex; gap:6px; background:#F7F5F1; padding:4px; border-radius:12px">
+            <span style="flex:1; text-align:center; padding:7px 0; border-radius:9px; color:#4A4558; font-size:13px">Low</span>
+            <span style="flex:1; text-align:center; padding:7px 0; border-radius:9px; color:#4A4558; font-size:13px">Medium</span>
+            <span style="flex:1; text-align:center; padding:7px 0; border-radius:9px; background:#FFFFFF; box-shadow:0 1px 2px rgba(22,19,31,0.08); font-weight:600; font-size:13px">High</span>
+          </div>
+        </div>
+
+        <div style="background:linear-gradient(145deg,#7C3AED,#4C1D95); border-radius:20px; padding:22px 24px; color:#FFFFFF; box-shadow:0 14px 30px -14px rgba(109,40,217,0.8)">
+          <div style="font-size:12px; color:#E9DDFD">Deadline reminder</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:600; margin-top:4px">3 days left</div>
+          <div style="font-size:13px; color:#E9DDFD; margin-top:4px">You will see this job in Upcoming deadlines on the dashboard.</div>
+        </div>
+
+        <div style="display:flex; gap:10px">
+          <span style="flex:1; text-align:center; padding:12px 0; border-radius:12px; border:1px solid #E0DAD0; background:#FFFFFF; font-weight:500; color:#4A4558">Cancel</span>
+          <span style="flex:1.4; text-align:center; padding:12px 0; border-radius:12px; background:linear-gradient(135deg,#8B5CF6,#6D28D9); color:#FFFFFF; font-weight:600; box-shadow:0 8px 20px -8px rgba(109,40,217,0.7)">Save job</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7C3AED"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#7C3AED' };
+}
+}
+</script>
+</body>
+</html>

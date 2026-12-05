@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track My Career – Interviews</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="min-height:900px; color:#16131F; font-size:14px; line-height:1.5; background:radial-gradient(900px 500px at 100% -10%, #EDE5FB 0%, rgba(237,229,251,0) 60%), radial-gradient(700px 420px at -10% 110%, #F3E8FA 0%, rgba(243,232,250,0) 60%), #F7F5F1">
+
+  <nav style="box-sizing:border-box; height:68px; padding:0 32px; background:rgba(255,255,255,0.7); border-bottom:1px solid #F0ECE6; display:flex; align-items:center; gap:28px">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px">
+      <div style="width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#A78BFA,#6D28D9); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700">T</div>
+      Track My Career
+    </div>
+    <div style="display:flex; align-items:center; gap:2px">
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">Dashboard</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">All Jobs</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">Companies</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; background:#F4F1FA; color:#16131F; font-weight:600">Interviews</a>
+      <a href="#" style="padding:8px 14px; border-radius:10px; color:#4A4558">Notes</a>
+    </div>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:10px">
+      <div style="display:flex; align-items:center; gap:8px; width:240px; box-sizing:border-box; padding:9px 12px; border:1px solid #E0DAD0; border-radius:12px; background:#FFFFFF; color:#8A8497; font-size:13px">
+        <span>⌕</span><span style="flex:1">Search jobs, companies…</span><span style="font-size:11px; border:1px solid #E0DAD0; border-radius:6px; padding:1px 6px">⌘K</span>
+      </div>
+      <div role="group" aria-label="Theme" style="display:flex; gap:2px; padding:3px; border-radius:12px; background:#F1F1F3; border:1px solid #E0DAD0; height:40px; box-sizing:border-box; align-items:center"><span style="padding:6px 10px; border-radius:9px; background:#FFFFFF; color:#16131F; font-size:12px; font-weight:600; box-shadow:0 1px 2px rgba(22,19,31,0.08)">☀ Light</span><span style="padding:6px 10px; border-radius:9px; font-size:12px; font-weight:500; color:#7A7487">☾ Dark</span></div>
+      <button aria-label="Settings" style="width:40px; height:40px; border-radius:12px; border:1px solid #E0DAD0; background:#FFFFFF; cursor:pointer; font-size:16px">⚙</button>
+      <button style="font:inherit; font-weight:600; color:#FFFFFF; background:linear-gradient(135deg,#8B5CF6,#6D28D9); border:0; border-radius:12px; padding:10px 16px; cursor:pointer; box-shadow:0 8px 20px -8px rgba(109,40,217,0.7)">+ Add round</button>
+    </div>
+  </nav>
+
+  <main style="box-sizing:border-box; width:100%; max-width:1280px; margin:0 auto; padding:36px 32px; display:flex; flex-direction:column; gap:22px">
+    <header style="display:flex; justify-content:space-between; align-items:flex-end">
+      <div>
+        <h1 style="margin:0; font-family:'Space Grotesk',Inter,sans-serif; font-size:44px; font-weight:600; letter-spacing:-0.02em">Interviews</h1>
+        <p style="margin:8px 0 0; color:#7A7487">6 scheduled · 3 completed · 1 cancelled</p>
+      </div>
+      <div style="display:flex; gap:6px; background:#FFFFFF; padding:5px; border-radius:14px; box-shadow:0 1px 2px rgba(22,19,31,0.05)">
+        <span style="padding:7px 14px; border-radius:10px; background:#F4F1FA; color:#16131F; font-weight:600; font-size:13px">Upcoming</span>
+        <span style="padding:7px 14px; border-radius:10px; color:#4A4558; font-size:13px">Past</span>
+        <span style="padding:7px 14px; border-radius:10px; color:#4A4558; font-size:13px">Cancelled</span>
+      </div>
+    </header>
+
+    <section style="display:grid; grid-template-columns:1.6fr 1fr; gap:16px; align-items:start">
+      <div style="background:#FFFFFF; border-radius:20px; padding:22px 24px; box-shadow:0 1px 2px rgba(22,19,31,0.05), 0 8px 24px -16px rgba(22,19,31,0.15)">
+        <div style="font-size:12px; font-weight:600; color:#7A7487; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px">Today · Dec 2</div>
+        <div style="display:flex; align-items:center; gap:16px; padding:16px; border-radius:16px; background:linear-gradient(135deg,#F5F0FF,#FBF9FF); border:1px solid #DCCFFA">
+          <div style="width:60px; text-align:center; border-radius:14px; background:linear-gradient(160deg,#7C3AED,#4C1D95); color:#FFFFFF; padding:8px 0"><div style="font-size:11px; opacity:0.85">DEC</div><div style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600">02</div></div>
+          <div style="flex:1">
+            <div style="font-weight:700; font-size:16px">Technical Round 2</div>
+            <div style="color:#7A7487; font-size:13px">Acme Systems · Backend Developer</div>
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <span style="background:#FFFFFF; border:1px solid #DCCFFA; color:#4A4558; font-size:12px; padding:3px 10px; border-radius:999px">11:00 · 60 min</span>
+              <span style="background:#FFFFFF; border:1px solid #DCCFFA; color:#4A4558; font-size:12px; padding:3px 10px; border-radius:999px">Online</span>
+              <span style="background:#F1ECFB; color:#5B21B6; font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px">Scheduled</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px">
+            <span style="background:#F4F1FA; color:#16131F; font-size:13px; font-weight:600; padding:8px 14px; border-radius:10px; text-align:center">Join meeting</span>
+            <span style="color:#6D28D9; font-size:12px; font-weight:500; text-align:center">Reschedule</span>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:600; color:#7A7487; text-transform:uppercase; letter-spacing:0.06em; margin:22px 0 6px">Thursday · Dec 4</div>
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 4px; border-top:1px solid #F0ECE6">
+          <div style="width:60px; text-align:center; border-radius:14px; background:#F1ECFB; color:#5B21B6; padding:8px 0"><div style="font-size:11px">DEC</div><div style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600">04</div></div>
+          <div style="flex:1">
+            <div style="font-weight:600; font-size:15px">HR Round</div>
+            <div style="color:#7A7487; font-size:13px">Northwind Labs · Full Stack Engineer</div>
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <span style="background:#F7F5F1; color:#4A4558; font-size:12px; padding:3px 10px; border-radius:999px">15:30 · 30 min</span>
+              <span style="background:#F7F5F1; color:#4A4558; font-size:12px; padding:3px 10px; border-radius:999px">Phone</span>
+              <span style="background:#FDF3E7; color:#9A5B12; font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px">Rescheduled</span>
+            </div>
+          </div>
+          <span style="color:#6D28D9; font-size:13px; font-weight:500">Edit →</span>
+        </div>
+
+        <div style="font-size:12px; font-weight:600; color:#7A7487; text-transform:uppercase; letter-spacing:0.06em; margin:22px 0 6px">Monday · Dec 8</div>
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 4px; border-top:1px solid #F0ECE6">
+          <div style="width:60px; text-align:center; border-radius:14px; background:#F1ECFB; color:#5B21B6; padding:8px 0"><div style="font-size:11px">DEC</div><div style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600">08</div></div>
+          <div style="flex:1">
+            <div style="font-weight:600; font-size:15px">Technical Round 1</div>
+            <div style="color:#7A7487; font-size:13px">Wayne Tech · Backend Engineer</div>
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <span style="background:#F7F5F1; color:#4A4558; font-size:12px; padding:3px 10px; border-radius:999px">10:00 · 45 min</span>
+              <span style="background:#F7F5F1; color:#4A4558; font-size:12px; padding:3px 10px; border-radius:999px">In person</span>
+              <span style="background:#F1ECFB; color:#5B21B6; font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px">Scheduled</span>
+            </div>
+          </div>
+          <span style="color:#6D28D9; font-size:13px; font-weight:500">Edit →</span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div style="background:linear-gradient(145deg,#7C3AED,#4C1D95); border-radius:20px; padding:22px; color:#FFFFFF; box-shadow:0 14px 30px -14px rgba(109,40,217,0.8)">
+          <div style="font-size:12px; color:#E9DDFD">Next interview in</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:40px; font-weight:600; margin-top:4px">2 days</div>
+          <div style="font-size:13px; color:#E9DDFD; margin-top:4px">Technical Round 2 · Acme Systems</div>
+          <div style="margin-top:16px; background:rgba(255,255,255,0.15); border-radius:12px; height:8px"><div style="width:60%; height:8px; border-radius:12px; background:#FFFFFF"></div></div>
+          <div style="font-size:12px; color:#E9DDFD; margin-top:6px">Interview cycle 3 of 4 rounds</div>
+        </div>
+
+        <div style="background:#FFFFFF; border-radius:20px; padding:22px; box-shadow:0 1px 2px rgba(22,19,31,0.05), 0 8px 24px -16px rgba(22,19,31,0.15)">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+            <h2 style="margin:0; font-size:16px; font-weight:600">Prep for Round 2</h2>
+            <span style="color:#7A7487; font-size:12px">2 of 4 done</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #F0ECE6"><span style="width:18px; height:18px; border-radius:6px; background:#7C3AED; color:#FFFFFF; font-size:12px; display:flex; align-items:center; justify-content:center">✓</span><span style="color:#7A7487; text-decoration:line-through">Review Spring Boot basics</span></div>
+          <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #F0ECE6"><span style="width:18px; height:18px; border-radius:6px; background:#7C3AED; color:#FFFFFF; font-size:12px; display:flex; align-items:center; justify-content:center">✓</span><span style="color:#7A7487; text-decoration:line-through">Prepare project walkthrough</span></div>
+          <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #F0ECE6"><span style="width:18px; height:18px; border-radius:6px; border:1.5px solid #C9C2D6"></span><span>Revise Kafka and Redis questions</span></div>
+          <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #F0ECE6"><span style="width:18px; height:18px; border-radius:6px; border:1.5px solid #C9C2D6"></span><span>Prepare questions for interviewer</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7C3AED"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#7C3AED' };
+}
+}
+</script>
+</body>
+</html>

@@ -14,12 +14,16 @@ import com.Interview_Management.Backend.job.JobRepository;
 import com.Interview_Management.Backend.job.JobSpecifications;
 import com.Interview_Management.Backend.job.JobType;
 import com.Interview_Management.Backend.job.WorkMode;
+import com.Interview_Management.Backend.interview.InterviewRound;
+import com.Interview_Management.Backend.interview.dto.InterviewRoundResponse;
 import com.Interview_Management.Backend.job.dto.JobCreateRequest;
 import com.Interview_Management.Backend.job.dto.JobResponse;
 import com.Interview_Management.Backend.job.dto.JobUpdateRequest;
 import com.Interview_Management.Backend.job.dto.PagedResponse;
 import java.time.LocalDate;
 import java.util.Set;
+import java.util.Comparator;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -52,6 +56,17 @@ public class JobService {
         Job job = new Job();
         applyCreateFields(job, request);
         job.setCompany(company);
+        if (request.interviewRounds() != null) {
+            request.interviewRounds().forEach(roundRequest -> {
+                InterviewRound round = new InterviewRound();
+                round.setRoundName(roundRequest.roundName());
+                round.setStatus(roundRequest.status());
+                round.setScheduledAt(roundRequest.scheduledAt());
+                round.setDurationMinutes(roundRequest.durationMinutes());
+                round.setMeetingUrl(roundRequest.meetingUrl());
+                job.addInterviewRound(round);
+            });
+        }
         if (job.getAppliedStatus() == null) job.setAppliedStatus(ApplicationStatus.PLANNED);
         if (job.getAppliedStatus() == ApplicationStatus.APPLIED && job.getAppliedDate() == null) {
             job.setAppliedDate(LocalDate.now());
@@ -184,11 +199,17 @@ public class JobService {
     }
 
     private JobResponse toResponse(Job job) {
+        List<InterviewRoundResponse> interviewRounds = job.getInterviewRounds().stream()
+                .sorted(Comparator.comparing(InterviewRound::getScheduledAt))
+                .map(round -> new InterviewRoundResponse(round.getId(), job.getId(), round.getRoundName(),
+                        round.getStatus(), round.getScheduledAt(), round.getDurationMinutes(), round.getMeetingUrl(),
+                        job.getJobTitle(), job.getCompany().getCompanyName()))
+                .toList();
         return new JobResponse(job.getId(), job.getJobTitle(), job.getJobDescription(), job.getAppliedStatus(),
                 job.getAppliedDate(), job.getDeadline(), job.getJobUrl(), job.getApplicationUrl(),
                 job.getCompany().getId(), job.getCompany().getCompanyName(), job.getLocation(),
                 job.getWorkMode(), job.getJobType(), job.getRequiredSkills(), job.getEligibilityCriteria(),
                 job.getSalaryMin(), job.getSalaryMax(), job.getSource(), job.getPriority(),
-                job.getCreatedAt(), job.getUpdatedAt());
+                job.getCreatedAt(), job.getUpdatedAt(), interviewRounds);
     }
 }

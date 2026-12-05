@@ -68,6 +68,6 @@ class JobServiceTest {
 
     private JobCreateRequest createRequest(Integer companyId) {
         return new JobCreateRequest("Backend Engineer", null, null, null, null, null, null,
-                companyId, null, null, null, null, null, null, null, null, null);
+                companyId, null, null, null, null, null, null, null, null, null, null);
     }
 }

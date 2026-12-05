@@ -4,9 +4,11 @@ import com.Interview_Management.Backend.job.ApplicationStatus;
 import com.Interview_Management.Backend.job.JobPriority;
 import com.Interview_Management.Backend.job.JobType;
 import com.Interview_Management.Backend.job.WorkMode;
+import com.Interview_Management.Backend.interview.dto.InterviewRoundResponse;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 
 public record JobResponse(
         Integer id,
@@ -29,5 +31,6 @@ public record JobResponse(
         String source,
         JobPriority priority,
         Instant createdAt,
-        Instant updatedAt) {
+        Instant updatedAt,
+        List<InterviewRoundResponse> interviewRounds) {
 }

@@ -37,7 +37,7 @@ class JobPersistenceIntegrationTest {
                 "Backend Engineer", "Build backend services.", ApplicationStatus.PLANNED,
                 null, null, "https://example.com/jobs/backend", null, savedCompany.getId(),
                 "Bengaluru", WorkMode.HYBRID, JobType.FULL_TIME, "Java, Spring Boot",
-                null, null, null, "Integration test", JobPriority.MEDIUM));
+                null, null, null, "Integration test", JobPriority.MEDIUM, null));
 
         assertNotNull(response.id());
         assertEquals(savedCompany.getId(), response.companyId());

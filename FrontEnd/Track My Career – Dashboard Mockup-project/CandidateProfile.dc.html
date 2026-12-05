@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Candidate Profile</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="min-height:1000px; background:#F4F3F8; color:#1E1B2E; font-size:14px; line-height:1.5">
+  <nav style="box-sizing:border-box; height:72px; padding:0 32px; background:#FFFFFF; border-bottom:1px solid #ECEAF3; display:flex; align-items:center; gap:36px">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px"><div style="width:32px; height:32px; border-radius:10px; background:#8B6CF2; color:#FFFFFF; display:flex; align-items:center; justify-content:center">T</div>Track My Career</div>
+    <div style="display:flex; gap:26px; height:72px; align-items:center; font-size:14px; font-weight:500">
+      <a href="#" style="color:#8C8AA0">Dashboard</a>
+      <a href="#" style="color:#8C8AA0">All Jobs</a>
+      <a href="#" style="color:#8C8AA0">Companies</a>
+      <a href="#" style="color:#8C8AA0">Interviews</a>
+      <a href="#" style="color:#8C8AA0">Cover Letters</a>
+      <a href="#" style="color:#1E1B2E; font-weight:600; height:72px; line-height:72px; box-shadow:inset 0 -2px 0 #8B6CF2">Profile</a>
+    </div>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:14px">
+      <div style="display:flex; align-items:center; gap:8px; font-weight:600"><span style="width:32px; height:32px; border-radius:50%; background:#EAE4FD; color:#6D4AE0; display:flex; align-items:center; justify-content:center">G</span>Ganesh</div>
+    </div>
+  </nav>
+
+  <main style="box-sizing:border-box; max-width:1280px; margin:0 auto; padding:32px; display:flex; flex-direction:column; gap:20px">
+    <header>
+      <h1 style="margin:0; font-size:32px; font-weight:700; letter-spacing:-0.02em">Candidate profile</h1>
+      <div style="color:#8C8AA0; margin-top:4px">Used to tailor cover letters. Only facts you add here are used.</div>
+    </header>
+
+    <section style="display:grid; grid-template-columns:200px 1fr 260px; gap:16px; align-items:start">
+      <div style="background:#FFFFFF; border-radius:16px; padding:12px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)">
+        <div style="padding:10px 12px; border-radius:10px; background:#F6F3FE; color:#6D4AE0; font-weight:600">Basics</div>
+        <div style="padding:10px 12px; border-radius:10px; color:#5E5B73">Summary</div>
+        <div style="padding:10px 12px; border-radius:10px; color:#5E5B73">Education</div>
+        <div style="padding:10px 12px; border-radius:10px; color:#5E5B73">Skills</div>
+        <div style="padding:10px 12px; border-radius:10px; color:#5E5B73">Projects</div>
+        <div style="padding:10px 12px; border-radius:10px; color:#5E5B73">Experience</div>
+        <div style="padding:10px 12px; border-radius:10px; color:#5E5B73">Links</div>
+      </div>
+
+      <div style="background:#FFFFFF; border-radius:16px; padding:24px 26px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)">
+        <h2 style="margin:0 0 16px; font-size:16px; font-weight:600">Basics</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+          <div><div style="font-size:13px; font-weight:500; color:#3D3A50; margin-bottom:6px">Full name</div><div style="padding:11px 14px; border:1px solid #E4E1EE; border-radius:12px">Ganesh</div></div>
+          <div><div style="font-size:13px; font-weight:500; color:#3D3A50; margin-bottom:6px">Email</div><div style="padding:11px 14px; border:1px solid #E4E1EE; border-radius:12px; color:#8C8AA0">you@example.com</div></div>
+          <div><div style="font-size:13px; font-weight:500; color:#3D3A50; margin-bottom:6px">Phone (optional)</div><div style="padding:11px 14px; border:1px solid #E4E1EE; border-radius:12px; color:#8C8AA0">Add phone</div></div>
+          <div><div style="font-size:13px; font-weight:500; color:#3D3A50; margin-bottom:6px">Professional headline</div><div style="padding:11px 14px; border:1px solid #E4E1EE; border-radius:12px">Java Full Stack Developer</div></div>
+          <div style="grid-column:span 2"><div style="font-size:13px; font-weight:500; color:#3D3A50; margin-bottom:6px">Summary</div><div style="padding:12px 14px; border:1px solid #E4E1EE; border-radius:12px; min-height:70px; color:#3D3A50">Final-year AI and Data Science student building Spring Boot and React applications.</div></div>
+          <div style="grid-column:span 2"><div style="font-size:13px; font-weight:500; color:#3D3A50; margin-bottom:8px">Technical skills</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <span style="background:#EFEAFD; color:#6D4AE0; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px">Java</span>
+              <span style="background:#EFEAFD; color:#6D4AE0; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px">Spring Boot</span>
+              <span style="background:#EFEAFD; color:#6D4AE0; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px">React</span>
+              <span style="background:#EFEAFD; color:#6D4AE0; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px">Docker</span>
+              <span style="border:1px dashed #C9C2E0; color:#8C8AA0; font-size:12px; padding:5px 12px; border-radius:999px">+ Add skill</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div style="background:#8B6CF2; border-radius:16px; padding:22px; color:#FFFFFF">
+          <div style="font-size:12px; opacity:0.85">Profile completeness</div>
+          <div style="font-size:34px; font-weight:700; margin-top:4px">72%</div>
+          <div style="margin-top:12px; height:8px; border-radius:8px; background:rgba(255,255,255,0.3)"><div style="width:72%; height:8px; border-radius:8px; background:#FFFFFF"></div></div>
+          <div style="font-size:12px; opacity:0.9; margin-top:10px">Add experience dates to reach 100%.</div>
+        </div>
+        <div style="background:#FFFFFF; border-radius:16px; padding:18px 20px; box-shadow:0 1px 2px rgba(20,16,40,0.04), 0 4px 16px rgba(20,16,40,0.04)">
+          <div style="font-size:13px; color:#8C8AA0; margin-bottom:10px">Changes save to all cover letters.</div>
+          <div style="padding:11px 0; border-radius:12px; background:#8B6CF2; color:#FFFFFF; text-align:center; font-weight:600">Save profile</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8B6CF2"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#8B6CF2' };
+}
+}
+</script>
+</body>
+</html>

@@ -129,6 +129,11 @@ public class Job extends AuditedEntity {
     @Setter(AccessLevel.NONE)
     private List<InterviewRound> interviewRounds = new ArrayList<>();
 
+    public void addInterviewRound(InterviewRound round) {
+        round.attachTo(this);
+        interviewRounds.add(round);
+    }
+
     @OneToMany(mappedBy = "job", fetch = FetchType.LAZY,
             cascade = CascadeType.ALL, orphanRemoval = true)
     @Setter(AccessLevel.NONE)
